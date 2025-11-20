@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>واجهة الذكاء الاصطناعي</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            background: #0b6efd;
+            color: white;
+            border: none;
+            font-size: 18px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>معالجة النص بالذكاء الاصطناعي</h2>
+
+    <textarea id="inputText" placeholder="اكتب النص هنا..."></textarea>
+    <button onclick="sendText()">إرسال</button>
+
+    <div id="result">النتيجة هتظهر هنا...</div>
+
+    <script>
+        async function sendText() {
+            let text = document.getElementById("inputText").value;
+
+            let res = await fetch("http://127.0.0.1:5000/process", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({ text: text })
+            });
+
+            let data = await res.json();
+            document.getElementById("result").innerText = data.result;
+        }
+    </script>
+
+</body>
+</html>
